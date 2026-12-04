@@ -22,7 +22,7 @@
 
 ## The business problem
 
-**Meridian Capital** is a fictional mid-size lender built on real public data. It runs three businesses, and each has a risk question the board wants answered:
+**Meridian Capital** is a case-study mid-size lender built on public data. It runs three businesses, and each has a risk question the board wants answered:
 
 | Business line | Data used as its book | The question |
 |---|---|---|
@@ -37,7 +37,7 @@ All credit results are **out of time**: models trained on loans issued 2012 to 2
 | Area | Result |
 |---|---|
 | **PD model** | LightGBM challenger reaches a **Gini of 0.401**, beating Lending Club's own grade (0.378) and a 16-variable WoE scorecard (0.363) |
-| **Capital allocation ROI** | With capital for half of the 2016 loan flow, funding by the challenger's expected profit earns **USD 475.0M**: USD 14.9M more than Lending Club's grade and USD 195.5M more than no model, with a **16.8% default rate instead of 20.9%** |
+| **Capital allocation ROI** | With capital for half of the 2016 loan flow, funding by the challenger's expected profit earns **USD 475.0M**: USD 14.9M more than Lending Club's grade and USD 195.5M more than funding at random, with a **16.8% default rate instead of 20.9%** |
 | **Expected Loss** | Live book provision of **USD 1.30B** (13.7% of USD 9.48B outstanding) from PD x LGD x EAD; backtest finds and flags under-reserving in grades D to G |
 | **Stress test** | A 2008-style recession (10% unemployment) raises expected loss to **USD 2.97B**: a **USD 1.68B stress capital buffer** |
 | **Fraud** | Today's rule engine stops **1%** of fraud value; a model with no balance data stops **97%**, saving **USD 50.6M** in 14 days net of review cost |
@@ -180,7 +180,7 @@ meridian-risk-intelligence/
 
 ## Data and limitations
 
-- Meridian Capital and Atlas Industrial Group are fictional; the procurement spend ledger is synthetic. Figures illustrate the methods and are not statements about any real company.
+- Meridian Capital and Atlas Industrial Group are case-study companies; the procurement spend ledger is synthetic. Figures illustrate the methods and are not statements about any real company.
 - Lending Club publishes accepted loans only, so the PD models do not learn from declined applicants (no reject inference).
 - PaySim is simulated and contains artefacts that make fraud easier to detect than in reality; results are reported with an upper bound and a conservative case.
 - Small samples of every dataset are in [`data/sample/`](data/sample/); see [`data/README.md`](data/README.md) for sources and a column dictionary.
